@@ -343,32 +343,6 @@ function Bento() {
 
 const TRACK_ICONS = [Flower2, Zap, Sparkles, Asterisk];
 
-const SKILLS = [
-  ["HTML", "</>"], ["CSS", "{ }"], ["JavaScript", "JS"], ["React", "Re"],
-  ["Python", "Py"], ["Node.js", "No"], ["Android", "An"], ["Git", "Gt"],
-];
-
-/* Square cards orbiting a centre ring, each staying upright (Pinterest showcase style). */
-function SkillOrbit() {
-  const n = SKILLS.length;
-  return (
-    <div className="dh-orbit-wrap">
-      <p className="dh-label">Tools we use</p>
-      <div className="dh-orbit" style={{ "--n": n }}>
-        <div className="dh-orbit-ring" aria-hidden="true" />
-        <div className="dh-orbit-centre"><Sparkles size={26} /><strong>Build<br />with us</strong></div>
-        <ul className="dh-orbit-spin">
-          {SKILLS.map(([name, glyph], i) => (
-            <li key={name} className={`dh-orbit-item is-o${i % 5}`} style={{ "--i": i }}>
-              <span className="dh-orbit-card"><b>{glyph}</b><em>{name}</em></span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
-}
-
 function Tracks() {
   return (
     <section className="dh-section" id="tracks">
@@ -395,7 +369,6 @@ function Tracks() {
             );
           })}
         </div>
-        <Reveal delay={100}><SkillOrbit /></Reveal>
       </div>
     </section>
   );
