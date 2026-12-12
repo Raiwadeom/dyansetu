@@ -46,13 +46,13 @@ export const STEPS = [
   { n: "1", title: "Join", text: "Follow the channel and message us on WhatsApp." },
   { n: "2", title: "Learn together", text: "Short sessions and shared notes, at a beginner pace." },
   { n: "3", title: "Build", text: "Pick a small project, team up, and ship it." },
-  { n: "4", title: "Show", text: "Present at Techova and get on the winners wall." },
+  { n: "4", title: "Show", text: "Present at Technova 1.0 and get on the winners wall." },
 ];
 
 /* Upcoming event. Put the real date as "2026-MM-DDTHH:MM" to switch the
    countdown on; leave date empty to show "Date to be announced". */
 export const UPCOMING = {
-  name: "Technova 2026",
+  name: "Technova 1.0",
   date: "", /* TODO: e.g. "2026-12-15T10:00" */
   dateText: "Date to be announced", /* TODO: e.g. "15 December 2026" */
   venue: "Chhatrapati Shivajiraje Mahavidyalaya, Udgir",
@@ -86,11 +86,17 @@ export const LEAD = {
 /* About Technova (its own page: /devhub/technova). Edit freely. */
 export const ABOUT_TECHNOVA = {
   title: "The college tech festival.",
-  text: "Technova is our annual tech festival: one day where students show the projects they built, take on coding challenges and pitch ideas on a real stage. Everyone from beginners to final-year students is welcome.",
+  text: "Technova 1.0 is our annual tech festival: one day where students show the projects they built, take on coding challenges and pitch ideas on a real stage. Everyone from beginners to final-year students is welcome.",
   points: [
-    { title: "Project showcase", text: "Demo your app, site or gadget to the whole college." },
-    { title: "Coding challenge", text: "Solo and team rounds for every level." },
-    { title: "Idea pitch", text: "Two minutes to convince the judges." },
-    { title: "Prizes", text: "Winners, runners-up and special mentions." },
+    { title: "Project showcase", text: "Show what you built on a live stage." },
+    { title: "Coding challenge", text: "Solve problems, solo or in teams." },
+    { title: "Idea pitch", text: "Pitch your idea in two minutes." },
+    { title: "Prizes", text: "Prizes and certificates for top teams." },
   ],
+};
+
+/* Footer contact. DEMO values for now: replace with the real email and phone. */
+export const CONTACT = {
+  email: "devhub@example.com", /* TODO: real email */
+  phone: "+91 98765 43210", /* TODO: real phone number */
 };

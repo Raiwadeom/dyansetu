@@ -45,6 +45,14 @@
       "destination": "/seo/staff.html"
     },
     {
+      "source": "/devhub",
+      "destination": "/seo/devhub.html"
+    },
+    {
+      "source": "/devhub/technova",
+      "destination": "/seo/technova.html"
+    },
+    {
       "source": "/terms",
       "destination": "/seo/terms.html"
     },

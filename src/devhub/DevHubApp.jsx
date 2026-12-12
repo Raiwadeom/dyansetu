@@ -6,8 +6,8 @@
    ========================================================================== */
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowDownRight, ArrowUpRight, Asterisk, BookOpen, Check, Flower2, Hammer, Pause, Play, Presentation, Search, Sparkles, UserPlus, Zap, CalendarDays, ChevronLeft, ChevronRight, MapPin, Menu, Trophy, X } from "lucide-react";
-import { ABOUT_TECHNOVA, LEAD, SOCIALS, STEPS, TEAM, TECHOVA, TRACKS, UPCOMING } from "./data.js";
+import { ArrowLeft, ArrowRight, ArrowDownRight, ArrowUpRight, Asterisk, Flower2, Pause, Play, Sparkles, Zap, CalendarDays, ChevronLeft, ChevronRight, MapPin, Menu, Trophy, X } from "lucide-react";
+import { ABOUT_TECHNOVA, CONTACT, SOCIALS, TEAM, TECHOVA, TRACKS, UPCOMING } from "./data.js";
 import "@fontsource/anton/400.css";
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource/jetbrains-mono/400.css";
@@ -19,7 +19,7 @@ const NAV = [
   { id: "about", label: "About" },
   { id: "tracks", label: "Tracks" },
   { id: "team", label: "Team" },
-  { label: "Technova", href: "/devhub/technova" },
+  { label: "Technova 1.0", href: "/devhub/technova" },
 ];
 const TECH_NAV = [
   { id: "tabout", label: "About" },
@@ -91,31 +91,6 @@ function KeyCaps() {
       </div>
       <PixelCursor className="dh-keys-cursor" />
     </div>
-  );
-}
-
-/* Full-colour logos for the floating tiles. */
-function InstagramColorIcon({ size = 30 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <defs>
-        <linearGradient id="dh-ig-grad" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stopColor="#feda75" /><stop offset="0.35" stopColor="#fa7e1e" /><stop offset="0.65" stopColor="#d62976" /><stop offset="1" stopColor="#4f5bd5" />
-        </linearGradient>
-      </defs>
-      <rect x="3" y="3" width="18" height="18" rx="5" stroke="url(#dh-ig-grad)" />
-      <circle cx="12" cy="12" r="4" stroke="url(#dh-ig-grad)" />
-      <circle cx="17.5" cy="6.5" r="1.1" fill="#d62976" stroke="none" />
-    </svg>
-  );
-}
-
-function YouTubeIcon({ size = 32 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 32 24" aria-hidden="true">
-      <rect width="32" height="24" rx="7" fill="#ff0000" />
-      <path d="M13 7.5v9l8-4.5z" fill="#fff" />
-    </svg>
   );
 }
 
@@ -196,42 +171,111 @@ function Header({ items = NAV, brandHref = null }) {
   );
 }
 
+/* Hero: light grid-paper layout with a stopwatch and pens in the corners. */
+function ClaudeLogo() {
+  return (
+    <svg viewBox="0 0 48 48" aria-label="Claude">
+      <g stroke="#d97757" strokeWidth="5.2" strokeLinecap="round">
+        {Array.from({ length: 10 }, (_, i) => {
+          const a = (i / 10) * Math.PI * 2;
+          const r2 = i % 2 ? 17 : 21;
+          return <line key={i} x1={24 + Math.cos(a) * 4} y1={24 + Math.sin(a) * 4} x2={24 + Math.cos(a) * r2} y2={24 + Math.sin(a) * r2} />;
+        })}
+      </g>
+    </svg>
+  );
+}
+
+function GoogleLogo() {
+  return (
+    <svg viewBox="0 0 24 24" aria-label="Google">
+      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+    </svg>
+  );
+}
+
+function AwsLogo() {
+  return (
+    <svg viewBox="0 0 48 36" aria-label="AWS">
+      <text x="24" y="19" textAnchor="middle" fontSize="19" fontWeight="800" fontFamily="Arial, sans-serif" fill="#252f3e">aws</text>
+      <path d="M7 26c10 6 24 6 34 0" fill="none" stroke="#ff9900" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M37 23.5l4.6 2.2-2.8 4.1" fill="none" stroke="#ff9900" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function GithubLogo() {
+  return (
+    <svg viewBox="0 0 16 16" aria-label="GitHub" fill="#0d1117">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  );
+}
+
+function Pen() {
+  return (
+    <svg viewBox="0 0 420 60" aria-hidden="true">
+      <defs>
+        <linearGradient id="dh-pen-metal" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" /><stop offset="0.3" stopColor="#c9ccd1" /><stop offset="0.55" stopColor="#f2f3f4" /><stop offset="1" stopColor="#8f939a" />
+        </linearGradient>
+        <linearGradient id="dh-pen-dark" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#4a4d55" /><stop offset="0.5" stopColor="#23252b" /><stop offset="1" stopColor="#0f1014" />
+        </linearGradient>
+      </defs>
+      <rect x="0" y="10" width="170" height="38" rx="14" fill="url(#dh-pen-dark)" />
+      <rect x="150" y="6" width="270" height="46" rx="20" fill="url(#dh-pen-metal)" />
+      <rect x="200" y="46" width="130" height="8" rx="4" fill="#9a9ea5" />
+      <line x1="170" y1="8" x2="170" y2="50" stroke="#7d8087" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
 function Hero() {
   return (
-    <section className="dh-hero" id="top">
-      <div className="dh-hero-bg" aria-hidden="true">
-        <span className="dh-sun" />
-        <span className="dh-bigword">build</span>
-      </div>
-      <ul className="dh-hero-social" aria-label="Social links">
-        <li><a href={SOCIALS.instagram} target="_blank" rel="noreferrer">Instagram</a></li>
-        <li><a href={SOCIALS.youtube} target="_blank" rel="noreferrer">YouTube</a></li>
-        <li><a href={SOCIALS.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a></li>
-      </ul>
-      <div className="dh-wrap dh-hero-center">
-        <p className="dh-hero-chip"><span className="dh-dot" /> Chhatrapati Shivajiraje Mahavidyalaya · Udgir</p>
-        <div className="dh-hero-head">
-          <span className="dh-sticker" aria-hidden="true">100% free<br />for students</span>
-          <h1>
-            <span>Where our college</span>
-            <em>builds</em>
-            <span>things.</span>
-          </h1>
+    <section className="dh-hero2" id="top">
+      <div className="dh-h2-grid" aria-hidden="true" />
+      <div className="dh-h2-circle" aria-hidden="true" />
+      <span className="dh-h2-tile dh-h2-t-claude" aria-hidden="true"><ClaudeLogo /></span>
+      <span className="dh-h2-tile dh-h2-t-google" aria-hidden="true"><GoogleLogo /></span>
+      <span className="dh-h2-obj dh-h2-pen-a" aria-hidden="true"><Pen /></span>
+      <span className="dh-h2-obj dh-h2-pen-b" aria-hidden="true"><Pen /></span>
+      <span className="dh-h2-tile dh-h2-t-aws" aria-hidden="true"><AwsLogo /></span>
+      <span className="dh-h2-tile dh-h2-t-github" aria-hidden="true"><GithubLogo /></span>
+
+      <div className="dh-h2-top">
+        <div className="dh-h2-id">
+          <span className="dh-h2-logo"><SlashLogo size={22} /></span>
+          <span><strong>Dev Hub</strong><small>Student community · Udgir</small></span>
         </div>
-        <p className="dh-lede">
-          The student developer hub. Learn to code, ship real projects and show them at Techova. Made by students, for students.
-        </p>
-        <div className="dh-pillform">
-          <span>Come to the next session, no experience needed</span>
-          <button type="button" className="dh-yellowbtn" onClick={() => goTo("join")}>Join now <ArrowRight size={15} /></button>
-        </div>
-        <a className="dh-hero-link" href="/devhub/technova"><Trophy size={15} /> See Technova and the winners</a>
+        <a className="dh-h2-link" href={SOCIALS.whatsapp} target="_blank" rel="noreferrer"><ArrowDownRight size={13} /> Join on WhatsApp<small>CHAT WITH US</small></a>
+        <a className="dh-h2-link" href="/devhub/technova"><ArrowDownRight size={13} /> Technova 1.0<small>OUR ANNUAL FESTIVAL</small></a>
       </div>
+
+
+      <div className="dh-h2-main">
+        <span className="dh-h2-pill">student developer hub</span>
+        <h1>
+          <span>your college</span>
+          <span><b>builds</b> things</span>
+          <span>that <b>matter.</b></span>
+        </h1>
+        <p>Learn to code, team up and ship real projects, from your first line of HTML to a live demo in front of the whole college.</p>
+        <p>And that is where it gets real: <a href="/devhub/technova">Technova 1.0</a>, our annual tech festival, is where you show what you built.</p>
+        <div className="dh-h2-cta">
+          <button type="button" className="dh-h2-btn" onClick={() => goTo("join")}>Join now <ArrowRight size={15} /></button>
+          <a className="dh-h2-btn dh-h2-btn-ghost" href="/devhub/technova"><Trophy size={15} /> Technova 1.0 · 2026</a>
+        </div>
+      </div>
+
+      <p className="dh-h2-foot">Technology is not theory.<br />Technology is making things.</p>
     </section>
   );
 }
 
-const STEP_ICONS = [UserPlus, BookOpen, Hammer, Presentation];
 
 /* About, shown as a soft learning-plan dashboard (Nixtio style). */
 function About() {
@@ -240,68 +284,24 @@ function About() {
       <div>
         <Reveal>
           <div className="dh-app">
-            <div className="dh-app-bar">
-              <span className="dh-app-logo"><SlashLogo size={20} /> Dev Hub</span>
-              <span className="dh-app-title">Learning plan</span>
-              <span className="dh-app-user"><i>DH</i> Student · Dev Hub</span>
-            </div>
             <div className="dh-app-body">
               <div className="dh-app-main">
                 <div className="dh-app-head">
                   <div>
                     <p className="dh-app-kicker">01 — About</p>
-                    <h2>About the hub 👋</h2>
+                    <h2>About the <b>hub.</b></h2>
                   </div>
-                  <span className="dh-app-search"><Search size={15} /> Search sessions</span>
                 </div>
                 <p className="dh-app-lede">
-                  Dev Hub is the student-run tech community of our college. We meet, learn the basics together, pair up on small projects and
-                  help each other finish them. No fees, no prior experience needed. If you are curious, you belong here.
+                  Dev Hub is a student-led tech community. Learn by doing, build with peers and ship real projects. Free and open to every student.
                 </p>
-                <div className="dh-app-stats">
-                  <div className="is-sky"><strong>{TRACKS.length}</strong><span>Tracks</span></div>
-                  <div className="is-mint"><strong>Free</strong><span>for every student</span></div>
-                  <div className="is-dash"><strong>1</strong><span>Upcoming event</span></div>
-                </div>
-                <ol className="dh-plan">
-                  {STEPS.map((s, i) => {
-                    const Icon = STEP_ICONS[i % STEP_ICONS.length];
-                    return (
-                      <li key={s.n} className={`dh-plan-card is-p${i % 4}`}>
-                        <span className="dh-plan-icon"><Icon size={16} /></span>
-                        <h3>{s.title}</h3>
-                        <p>{s.text}</p>
-                        <span className="dh-plan-pill"><Check size={12} /> Step {s.n}</span>
-                      </li>
-                    );
-                  })}
-                </ol>
+                <p className="dh-app-lede">
+                  A new way to learn on campus. Pick a project, find your team and ship it with people who help.
+                </p>
               </div>
-              <aside className="dh-app-side">
-                <h3>Coming up 🗓</h3>
-                <div className="dh-ev is-sky">
-                  <span className="dh-ev-top"><b>Event</b><i>{UPCOMING.dateText}</i></span>
-                  <p>{UPCOMING.name}: show what you built in front of the college.</p>
-                </div>
-                <div className="dh-ev is-lilac">
-                  <span className="dh-ev-top"><b>Session</b><i>Weekly</i></span>
-                  <p>Short build night. Learn a skill, then make something small.</p>
-                </div>
-                <div className="dh-ev is-butter">
-                  <span className="dh-ev-top"><b>Task</b><i>Any time</i></span>
-                  <p>Pick a track and start a tiny project with a friend.</p>
-                </div>
-                <div className="dh-ev is-mint dh-ev-pop">
-                  <span className="dh-ev-top"><b>Task</b><i>Technova</i></span>
-                  <p>Present it, win it, get on the winners wall.</p>
-                </div>
-              </aside>
             </div>
           </div>
         </Reveal>
-        <div className="dh-wrap"><ul className="dh-tags dh-tags-about">
-          {["#Web", "#Apps", "#Data_&_AI", "#Games_&_3D", "#Open_Source", "#Hackathons"].map((t) => <li key={t}>{t}</li>)}
-        </ul></div>
       </div>
     </section>
   );
@@ -323,15 +323,9 @@ function Bento() {
         <div className="dh-b dh-b-lime">
           <div className="dh-b-pills"><span>Learn together</span><span>Free</span><span>Beginner</span></div>
           <h3>Flexible</h3>
-          <p>Short sessions, shared notes and small projects that fit around classes. Start at your own pace, go as deep as you like.</p>
+          <p>Short sessions and small projects that fit around your classes. Start simple, go as deep as you like.</p>
           <ArrowUpRight className="dh-b-arrow" size={46} strokeWidth={2.2} aria-hidden="true" />
         </div>
-      </Reveal>
-      <Reveal delay={120} className="dh-b-stat-w">
-        <div className="dh-b dh-b-stat"><strong>{TRACKS.length}</strong><span>Tracks</span></div>
-      </Reveal>
-      <Reveal delay={160} className="dh-b-stat-w">
-        <div className="dh-b dh-b-stat dh-b-dark"><strong>{TEAM.length}</strong><span>Team leads</span></div>
       </Reveal>
       <Reveal delay={200} className="dh-b-badge-w">
         <div className="dh-badge" aria-hidden="true">
@@ -537,49 +531,6 @@ function Team() {
   );
 }
 
-/* Poster-style spotlight for the Technical Lead. */
-function LeadSpotlight() {
-  const m = TEAM.find((t) => /lead/i.test(t.role)) || TEAM[0];
-  const clean = m.name.replace(/^TODO\s*·\s*/i, "");
-  const [first, ...rest] = clean.split(/\s+/);
-  const ring = LEAD.ring.repeat(2);
-  return (
-    <section className="dh-section dh-leadsec" id="lead">
-      <div className="dh-wrap">
-        <Reveal>
-          <p className="dh-label dh-lead-label">Meet our Technical Lead</p>
-          <article className="dh-lead">
-            <svg className="dh-lead-ring" viewBox="0 0 600 600" aria-hidden="true">
-              <defs><path id="dh-lead-path" d="M300 300 m-235 0 a235 235 0 1 1 470 0 a235 235 0 1 1 -470 0" /></defs>
-              <circle cx="300" cy="300" r="235" fill="none" stroke="#2f4bff" strokeWidth="78" />
-              <text fontSize="40" letterSpacing="6" fill="#dfe6ff" fontFamily="Bricolage Grotesque, sans-serif"><textPath href="#dh-lead-path" textLength="1450" lengthAdjust="spacing">{ring}</textPath></text>
-            </svg>
-            <h2 className="dh-lead-name">{first}</h2>
-            {rest.length > 0 && <p className="dh-lead-name2">{rest.join(" ")}</p>}
-            <div className="dh-lead-person">
-              {m.photo ? (
-                <img src={m.photo} alt="" draggable="false" />
-              ) : (
-                <svg viewBox="0 0 200 240" aria-hidden="true"><circle cx="100" cy="82" r="46" /><path d="M12 240c4-70 40-104 88-104s84 34 88 104Z" /></svg>
-              )}
-            </div>
-            <p className="dh-lead-role">{m.role}<br /><span>Student Dev Hub</span></p>
-            <div className="dh-lead-box">
-              <strong>{LEAD.headline}</strong>
-              <p>{m.bio}</p>
-              {LEAD.lines.map((l) => <p key={l}>{l}</p>)}
-            </div>
-            <div className="dh-lead-bar">
-              <span className="dh-lead-logo"><SlashLogo size={26} /> Dev Hub</span>
-              <span className="dh-lead-college">Chhatrapati Shivajiraje Mahavidyalaya, Udgir</span>
-            </div>
-          </article>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
 /* Days / hours / minutes / seconds until the event. */
 function Countdown({ date }) {
   const target = new Date(date).getTime();
@@ -616,11 +567,11 @@ function UpcomingEvent() {
               <div className="dh-retro">
                 <span className="dh-burst" aria-hidden="true" />
                 <div className="dh-retro-win">
-                  <div className="dh-retro-bar"><b>technova<i>.exe</i></b><span>X</span></div>
+                  <div className="dh-retro-bar"><b>technova1.0<i>.exe</i></b><span>X</span></div>
                   <div className="dh-retro-body">
                     <div className="dh-cube" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
                     <div>
-                      <strong>TECHNOVA</strong>
+                      <strong>TECHNOVA 1.0</strong>
                       <p>Show what you built.</p>
                       <span className="dh-retro-btn">Register ↗</span>
                     </div>
@@ -628,18 +579,14 @@ function UpcomingEvent() {
                 </div>
                 <PixelCursor className="dh-retro-cursor" />
               </div>
-              <ul className="dh-tags">
-                {["#Projects", "#Coding", "#Prizes", "#Teams", "#Demo", "#Udgir"].map((t) => <li key={t}>{t}</li>)}
-              </ul>
             </div>
             <div className="dh-bigtype" role="img" aria-label={UPCOMING.name}>
-              <span>TECH</span><span>NOVA</span><span className="dh-bigyear">2026</span>
+              <span>TECH</span><span>NOVA</span><span className="dh-bigyear">1.0</span><span className="dh-bigyear">2026</span>
             </div>
           </div>
         </Reveal>
         <Reveal delay={80}>
           <h2 className="dh-event-title">{UPCOMING.name}</h2>
-          <p className="dh-body dh-narrow">{UPCOMING.text}</p>
           <ul className="dh-event-meta">
             <li><CalendarDays size={15} /> {UPCOMING.dateText}</li>
             <li><MapPin size={15} /> {UPCOMING.venue}</li>
@@ -818,13 +765,15 @@ function Join() {
       <div className="dh-wrap dh-join-grid">
         <Reveal>
           <p className="dh-label">06 — Join</p>
-          <h2>Ready to build something?</h2>
-          <p className="dh-body dh-narrow">Message us on WhatsApp, follow the channel on Instagram, and come to the next session.</p>
+          <h2>Ready to build <b>something?</b></h2>
+          <p className="dh-body dh-narrow">Message us on WhatsApp and come to the next session.</p>
           <div className="dh-cta">
             <a className="dh-btn dh-btn-wa" href={SOCIALS.whatsapp} target="_blank" rel="noreferrer"><WhatsAppIcon size={18} /> Chat on WhatsApp</a>
-            <a className="dh-btn" href={SOCIALS.instagram} target="_blank" rel="noreferrer"><InstagramIcon size={18} /> {SOCIALS.instagramHandle}</a>
-            <a className="dh-btn" href={SOCIALS.youtube} target="_blank" rel="noreferrer">YouTube <ArrowUpRight size={16} /></a>
           </div>
+          <p className="dh-cta-contact">
+            For any queries, contact here:{" "}
+            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> · <a href={`tel:${CONTACT.phone.replace(/\s+/g, "")}`}>{CONTACT.phone}</a>
+          </p>
         </Reveal>
         <KeyCaps />
       </div>
@@ -840,11 +789,11 @@ function TechnovaTeaser() {
         <a className="dh-bigblue dh-teaser" href="/devhub/technova">
           <div className="dh-bigblue-left">
             <p className="dh-label"><span className="dh-dot" /> Coming soon · 2026</p>
-            <p className="dh-teaser-text">Our annual tech festival. About Technova, last year&apos;s winners and the 2026 countdown live on their own page.</p>
-            <span className="dh-yellowbtn dh-teaser-btn">Open Technova <ArrowUpRight size={15} /></span>
+            <p className="dh-teaser-text">Our annual tech festival. About Technova 1.0, last year&apos;s winners and the 2026 countdown live on their own page.</p>
+            <span className="dh-yellowbtn dh-teaser-btn">Open Technova 1.0 <ArrowUpRight size={15} /></span>
           </div>
           <div className="dh-bigtype" role="img" aria-label={UPCOMING.name}>
-            <span>TECH</span><span>NOVA</span><span className="dh-bigyear">2026</span>
+            <span>TECH</span><span>NOVA</span><span className="dh-bigyear">1.0</span><span className="dh-bigyear">2026</span>
           </div>
         </a>
       </div>
@@ -857,9 +806,10 @@ function TechnovaAbout() {
     <section className="dh-section" id="tabout">
       <div className="dh-wrap dh-abtech">
         <Reveal>
-          <p className="dh-label">About Technova</p>
+          <p className="dh-label">About Technova 1.0</p>
           <h2>{ABOUT_TECHNOVA.title}</h2>
           <p className="dh-body dh-narrow">{ABOUT_TECHNOVA.text}</p>
+          <p className="dh-body dh-narrow">{UPCOMING.text}</p>
         </Reveal>
         <div className="dh-abtech-grid">
           {ABOUT_TECHNOVA.points.map((p, i) => (
@@ -897,7 +847,6 @@ function HomePage() {
       <Bento />
       <Tracks />
       <Team />
-      <LeadSpotlight />
       <TechnovaTeaser />
       <Join />
     </>
@@ -907,12 +856,12 @@ function HomePage() {
 export default function DevHubApp() {
   const tech = /^\/devhub\/technova/i.test(window.location.pathname);
   useEffect(() => {
-    document.title = tech ? "Technova 2026 — Student Dev Hub" : "Student Dev Hub — DnyanSetu";
+    document.title = tech ? "Technova 1.0 — Student Dev Hub" : "Student Dev Hub — DnyanSetu";
     document.documentElement.classList.add("dh-root");
     /* The site is light-only; this page is dark on purpose. */
     const meta = document.querySelector('meta[name="theme-color"]');
     const prev = meta?.getAttribute("content");
-    meta?.setAttribute("content", "#050608");
+    meta?.setAttribute("content", "#f3f3f1");
     return () => {
       document.documentElement.classList.remove("dh-root");
       if (prev) meta?.setAttribute("content", prev);
@@ -921,7 +870,6 @@ export default function DevHubApp() {
 
   return (
     <div className={`dh-page ${tech ? "dh-tpage" : ""}`}>
-      <div className="dh-aurora" aria-hidden="true"><i /><i /><i /><i /></div>
       <Header items={tech ? TECH_NAV : NAV} brandHref={tech ? "/devhub" : null} />
       <main>{tech ? <TechnovaPage /> : <HomePage />}</main>
       <footer className="dh-footer">
@@ -933,8 +881,6 @@ export default function DevHubApp() {
 
       <aside className="dh-float" aria-label="Contact and social links">
         <a className="dh-float-btn dh-float-wa" href={SOCIALS.whatsapp} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><WhatsAppIcon size={30} /></a>
-        <a className="dh-float-btn dh-float-ig" href={SOCIALS.instagram} target="_blank" rel="noreferrer" aria-label={`Instagram ${SOCIALS.instagramHandle}`}><InstagramColorIcon size={30} /></a>
-        <a className="dh-float-btn dh-float-yt" href={SOCIALS.youtube} target="_blank" rel="noreferrer" aria-label="YouTube channel"><YouTubeIcon size={32} /></a>
       </aside>
     </div>
   );
