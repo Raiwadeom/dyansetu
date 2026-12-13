@@ -288,7 +288,6 @@ function About() {
               <div className="dh-app-main">
                 <div className="dh-app-head">
                   <div>
-                    <p className="dh-app-kicker">01 — About</p>
                     <h2>About the <b>hub.</b></h2>
                   </div>
                 </div>
@@ -348,7 +347,6 @@ function Tracks() {
     <section className="dh-section" id="tracks">
       <div className="dh-wrap">
         <Reveal>
-          <p className="dh-label">02 — Tracks</p>
           <h2 className="dh-h2-icons">
             Pick a <span className="dh-ipill is-blue"><Flower2 size={34} fill="currentColor" /><Sparkles size={30} fill="currentColor" /></span> lane.
             <br />Switch <span className="dh-ipill is-yellow"><span className="dh-ring" /></span> any time.
@@ -453,7 +451,6 @@ function Team() {
       <div className="dh-wrap">
         <div className="dh-teamstage">
           <Reveal>
-            <p className="dh-label dh-team-label">03 — Team</p>
             <h2 className="dh-team-title">Meet <span>+</span> the students <span>+</span><br /><u>running the hub.</u></h2>
           </Reveal>
           <div className="dh-deck-wrap">
@@ -737,7 +734,6 @@ function Join() {
     <section className="dh-section dh-join" id="join">
       <div className="dh-wrap dh-join-grid">
         <Reveal>
-          <p className="dh-label">06 — Join</p>
           <h2>Ready to build <b>something?</b></h2>
           <p className="dh-body dh-narrow">Message us on WhatsApp and come to the next session.</p>
           <div className="dh-cta">
@@ -779,7 +775,6 @@ function TechnovaAbout() {
     <section className="dh-section" id="tabout">
       <div className="dh-wrap dh-abtech">
         <Reveal>
-          <p className="dh-label">About Technova 1.0</p>
           <h2>{ABOUT_TECHNOVA.title}</h2>
           <p className="dh-body dh-narrow">{ABOUT_TECHNOVA.text}</p>
           <p className="dh-body dh-narrow">{UPCOMING.text}</p>

@@ -401,6 +401,22 @@ const LANDING_HUBS = [
         pendingNoteMr: "लवकरच उपलब्ध होईल",
       },
       {
+        id: "technova",
+        name: "Technova 1.0",
+        nameMr: "टेकनोव्हा १.०",
+        icon: Sparkles,
+        blurb: "Our annual college tech festival — projects, coding challenges, idea pitches and prizes.",
+        blurbMr: "आमचा वार्षिक महाविद्यालयीन टेक फेस्टिव्हल — प्रकल्प, कोडिंग स्पर्धा, कल्पना सादरीकरण आणि बक्षिसे.",
+        keywords: "technova techova tech nova 1.0 festival hackathon coding competition college event winners 2026",
+        image: "/services/technova.jpg",
+        accent: "technova",
+        href: "/devhub/technova",
+        cta: "Open Technova 1.0",
+        ctaMr: "टेकनोव्हा १.० उघडा",
+        pendingNote: "Coming soon · 2026",
+        pendingNoteMr: "लवकरच · २०२६",
+      },
+      {
         id: "devhub",
         name: "Student Dev Hub",
         nameMr: "विद्यार्थी डेव्ह हब",
@@ -7084,6 +7100,7 @@ function Styles() {
       .service-card--raktsetu { --svc: #A51C24; --svc-soft: #FCEBEC; }
       .service-card--news { --svc: #1E3A5F; --svc-soft: #E8EFF9; }
       .service-card--devhub { --svc: #1F5FD6; --svc-soft: #E6F0FF; }
+      .service-card--technova { --svc: #2447FF; --svc-soft: #E8EDFF; }
       .service-card--scholarship { --svc: #C98A1B; --svc-soft: #FFF4E0; }
       .service-card:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(15, 23, 42, 0.14); }
       .service-card-media {
