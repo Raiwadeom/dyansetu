@@ -525,6 +525,26 @@ function Countdown({ date }) {
   );
 }
 
+/* Opens the Google Form in a new tab. Until the link is added in data.js, it says so instead. */
+function RegisterButton({ title, href }) {
+  const [told, setTold] = useState(false);
+  if (href) {
+    return (
+      <a className="dh-reg" href={href} target="_blank" rel="noreferrer" aria-label={`Register now for ${title}`}>
+        Register now <ArrowUpRight size={16} />
+      </a>
+    );
+  }
+  return (
+    <>
+      <button type="button" className="dh-reg" aria-label={`Register now for ${title}`} onClick={() => setTold(true)}>
+        Register now <ArrowUpRight size={16} />
+      </button>
+      <span className="dh-reg-note" role="status">{told ? "The registration form opens soon." : ""}</span>
+    </>
+  );
+}
+
 function UpcomingEvent() {
   const hasDate = UPCOMING.date && !Number.isNaN(new Date(UPCOMING.date).getTime());
   return (
@@ -534,6 +554,11 @@ function UpcomingEvent() {
           <div className="dh-bigblue">
             <div className="dh-bigblue-left">
               <p className="dh-label"><span className="dh-dot" /> Coming soon · 2026</p>
+              <h1 className="dh-event-h1">Innovate. Create. <b>Compete.</b></h1>
+              <ul className="dh-event-meta">
+                <li><CalendarDays size={15} /> {UPCOMING.dateText}</li>
+                <li><MapPin size={15} /> {UPCOMING.venue}</li>
+              </ul>
               <div className="dh-retro">
                 <span className="dh-burst" aria-hidden="true" />
                 <div className="dh-retro-win">
@@ -543,7 +568,7 @@ function UpcomingEvent() {
                     <div>
                       <strong>TECHNOVA 1.0</strong>
                       <p>Show what you built.</p>
-                      <span className="dh-retro-btn">Register ↗</span>
+                      <button type="button" className="dh-retro-btn" onClick={() => goTo("compete")}>Register ↗</button>
                     </div>
                   </div>
                 </div>
@@ -555,30 +580,22 @@ function UpcomingEvent() {
             </div>
           </div>
         </Reveal>
-        <Reveal delay={80}>
-          <h2 className="dh-event-title">{UPCOMING.name}</h2>
-          <ul className="dh-event-meta">
-            <li><CalendarDays size={15} /> {UPCOMING.dateText}</li>
-            <li><MapPin size={15} /> {UPCOMING.venue}</li>
-          </ul>
-        </Reveal>
         {hasDate && <Reveal delay={100}><Countdown date={UPCOMING.date} /></Reveal>}
-        <div className="dh-event-grid">
-          {UPCOMING.highlights.map((h, i) => (
-            <Reveal key={h.title} delay={i * 100} className="dh-member-wrap">
+        <div className="dh-event-grid" id="compete">
+          {UPCOMING.competitions.map((c, i) => (
+            <Reveal key={c.title} delay={i * 100} className="dh-member-wrap">
               <article className="dh-event-card">
                 <span className="dh-event-no">0{i + 1}</span>
-                <h3>{h.title}</h3>
-                <p>{h.text}</p>
+                <h3>{c.title}</h3>
+                <ul className="dh-event-points">
+                  {c.points.map((p) => <li key={p}>{p}</li>)}
+                </ul>
+                <p className="dh-event-coord"><strong>Coordinators</strong>{c.coordinators}</p>
+                <RegisterButton title={c.title} href={c.register || UPCOMING.register} />
               </article>
             </Reveal>
           ))}
         </div>
-        <Reveal delay={150}>
-          <div className="dh-cta">
-            <a className="dh-btn dh-btn-solid" href={UPCOMING.register || SOCIALS.whatsapp} target="_blank" rel="noreferrer">Register your interest <ArrowUpRight size={16} /></a>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

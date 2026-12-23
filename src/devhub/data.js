@@ -57,12 +57,41 @@ export const UPCOMING = {
   dateText: "Date to be announced", /* TODO: e.g. "15 December 2026" */
   venue: "Chhatrapati Shivajiraje Mahavidyalaya, Udgir",
   text: "The annual college tech festival is back: a bigger stage and more categories. Start building now and show it on the day.",
-  highlights: [
-    { title: "Project showcase", text: "Demo what you built in front of the whole college." },
-    { title: "Coding challenge", text: "Solo and team rounds for every level." },
-    { title: "Prizes & certificates", text: "Winners, runners-up and special mentions." },
+  /* The three competitions (from the Technova 1.0 poster). Each can have its own
+     Google Form in "register"; leave it empty to use the shared link below. */
+  competitions: [
+    {
+      title: "Project Exposure",
+      coordinators: "Avadhut Giri, Syeda Nazish A. Khateeb (TY)",
+      points: [
+        "Prepare a complete project presentation demonstrating how the idea solved a real-world problem using technology.",
+        "Must contain: problem statement, proposed solution, objectives, working prototype, proof of execution, and benefits to society.",
+      ],
+      register: "https://docs.google.com/forms/d/e/1FAIpQLSdS91cqDgdM_xeSIgfUNGX4nUwZn2dxBFCsEKDr47zQICzaBQ/viewform",
+    },
+    {
+      title: "Motionverse",
+      coordinators: "Raiwade Omrushikesh (SY), Farjad Ustad (TY)",
+      points: [
+        "Create and present an animation of your choice using any tools or techniques, including AI.",
+        "No restrictions on using AI to create animations.",
+        "Showcase your creativity with your own original concept.",
+        "Use of copyrighted material is strictly prohibited.",
+      ],
+      register: "https://docs.google.com/forms/d/e/1FAIpQLScI-UenlpHC-6II3YGfXtgNpg-8lou6tfs2m3WDhXusbdaxyg/viewform",
+    },
+    {
+      title: "Cine Clash",
+      coordinators: "Nabiji Zunera, Choudhari Afifa Naaz (TY)",
+      points: [
+        "Create a short film of approximately 5 minutes on any topic of your choice.",
+        "Theme, storyline, and concept are entirely up to you.",
+        "Showcase your creativity and filmmaking skills by presenting your short film at the event.",
+      ],
+      register: "https://docs.google.com/forms/d/e/1FAIpQLSfVaEL0dbe190BBHjw61VIkM7gs5EWkiLzOo73YMGkeINCdrg/viewform",
+    },
   ],
-  register: "", /* TODO: registration link (Google Form / WhatsApp). Falls back to WhatsApp. */
+  register: "", /* Optional shared link, used by any competition without its own. While both are empty, "Register now" says the form opens soon. */
 };
 
 /* Order = card order. Replace each TODO with the real name / photo. */
@@ -86,12 +115,11 @@ export const LEAD = {
 /* About Technova (its own page: /devhub/technova). Edit freely. */
 export const ABOUT_TECHNOVA = {
   title: "The college tech festival.",
-  text: "Technova 1.0 is our annual tech festival: one day where students show the projects they built, take on coding challenges and pitch ideas on a real stage. Everyone from beginners to final-year students is welcome.",
+  text: "Technova 1.0 is our annual tech festival: one day where students present the projects they built, show their animations and screen their short films. Everyone from beginners to final-year students is welcome.",
   points: [
-    { title: "Project showcase", text: "Show what you built on a live stage." },
-    { title: "Coding challenge", text: "Solve problems, solo or in teams." },
-    { title: "Idea pitch", text: "Pitch your idea in two minutes." },
-    { title: "Prizes", text: "Prizes and certificates for top teams." },
+    { title: "Project Exposure", text: "Present a project that solves a real-world problem." },
+    { title: "Motionverse", text: "Create an animation with any tools, including AI." },
+    { title: "Cine Clash", text: "Make a short film of about 5 minutes on any topic." },
   ],
 };
 

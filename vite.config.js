@@ -122,7 +122,7 @@ const SEO_PAGES = [
   { path: "/devhub", file: "devhub", title: "Dev Hub — DnyanSetu",
     description: "DnyanSetu Dev Hub: student developer community, events and projects." },
   { path: "/devhub/technova", file: "technova", title: "Technova 1.0 — DnyanSetu Dev Hub",
-    description: "Technova 1.0, the DnyanSetu Dev Hub tech festival: details, schedule and registration." },
+    description: "Technova 1.0, the DnyanSetu Dev Hub tech festival: Project Exposure, Motionverse and Cine Clash. Competition details and registration." },
   { path: "/terms", file: "terms", title: "Terms of Service — DnyanSetu",
     description: "The terms for using DnyanSetu and RaktSetu." },
   { path: "/privacy", file: "privacy", title: "Privacy Policy — DnyanSetu",
