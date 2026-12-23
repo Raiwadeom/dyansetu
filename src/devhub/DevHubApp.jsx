@@ -23,7 +23,6 @@ const NAV = [
 ];
 const TECH_NAV = [
   { id: "tabout", label: "About" },
-  { id: "techova", label: "Winners" },
   { id: "event", label: "2026" },
   { label: "Dev Hub", href: "/devhub" },
 ];
